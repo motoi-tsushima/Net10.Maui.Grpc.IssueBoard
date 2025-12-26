@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Net10.Maui.Grpc.IssueBoard.ViewModels"
+             xmlns:models="clr-namespace:Net10.Maui.Grpc.IssueBoard.Models"
+             x:Class="Net10.Maui.Grpc.IssueBoard.Views.IssueListPage"
+             x:DataType="vm:IssueListViewModel"
+             Title="課題一覧">
+    
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+        
+        <Label Grid.Row="0" 
+               Text="課題掲示板 - 課題一覧" 
+               FontSize="24" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,10,0,20"/>
+
+        <ScrollView Grid.Row="1">
+            <StackLayout>
+                <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                 IsVisible="{Binding IsLoading}"
+                                 HeightRequest="50"/>
+                
+                <CollectionView ItemsSource="{Binding Issues}" 
+                              IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                              SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:IssueListItem">
+                            <Frame Margin="5" Padding="10" BorderColor="LightGray" CornerRadius="5">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:IssueListViewModel}}, Path=ViewIssueCommand}"
+                                                        CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,*">
+                                    
+                                    <Label Grid.Row="0" Grid.Column="0" Text="記入者:" FontAttributes="Bold" Margin="0,0,10,0"/>
+                                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding AuthorName}"/>
+                                    
+                                    <Label Grid.Row="1" Grid.Column="0" Text="登録日時:" FontAttributes="Bold" Margin="0,5,10,0"/>
+                                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding CreatedAt, StringFormat='{0:yyyy/MM/dd HH:mm}'}" Margin="0,5,0,0"/>
+                                    
+                                    <Label Grid.Row="2" Grid.Column="0" Text="カテゴリ:" FontAttributes="Bold" Margin="0,5,10,0"/>
+                                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding Category}" Margin="0,5,0,0"/>
+                                    
+                                    <Label Grid.Row="3" Grid.Column="0" Text="タイトル:" FontAttributes="Bold" Margin="0,5,10,0"/>
+                                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding Title}" FontAttributes="Bold" TextColor="Blue" Margin="0,5,0,0" TextDecorations="Underline"/>
+                                    
+                                    <Grid Grid.Row="4" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto,*" Margin="0,5,0,0">
+                                        <Label Grid.Column="0" Text="状況:" FontAttributes="Bold" Margin="0,0,10,0"/>
+                                        <Label Grid.Column="1" Text="{Binding StatusText}"/>
+                                        <Label Grid.Column="2" Text="解決者:" FontAttributes="Bold" Margin="10,0,10,0"/>
+                                        <Label Grid.Column="3" Text="{Binding ResolverName}"/>
+                                    </Grid>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="0,10,0,0">
+            <Button Grid.Column="0" Text="課題登録" Command="{Binding CreateIssueCommand}" Margin="0,0,5,0"/>
+            <Button Grid.Column="1" Text="終了" Command="{Binding ExitCommand}" Margin="5,0,0,0"/>
+        </Grid>
+    </Grid>
+</ContentPage>

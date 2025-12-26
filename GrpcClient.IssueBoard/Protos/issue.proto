@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcClient.IssueBoard";
+
+package issue;
+
+import "google/protobuf/timestamp.proto";
+
+service IssueService {
+  rpc GetAllIssues (GetAllIssuesRequest) returns (GetAllIssuesResponse);
+  rpc GetIssueById (GetIssueByIdRequest) returns (IssueDto);
+  rpc CreateIssue (CreateIssueRequest) returns (IssueDto);
+  rpc UpdateIssue (UpdateIssueRequest) returns (IssueDto);
+  rpc DeleteIssue (DeleteIssueRequest) returns (DeleteIssueResponse);
+}
+
+enum IssueStatus {
+  NOT_STARTED = 0;
+  IN_PROGRESS = 1;
+  RESOLUTION_FAILED = 2;
+  CANNOT_VERIFY = 3;
+  RESOLVED = 4;
+}
+
+message IssueDto {
+  int32 id = 1;
+  string author_name = 2;
+  google.protobuf.Timestamp created_at = 3;
+  string category = 4;
+  string title = 5;
+  string description = 6;
+  IssueStatus status = 7;
+  string resolution = 8;
+  string resolver_name = 9;
+  google.protobuf.Timestamp resolved_at = 10;
+}
+
+message GetAllIssuesRequest {
+}
+
+message GetAllIssuesResponse {
+  repeated IssueDto issues = 1;
+}
+
+message GetIssueByIdRequest {
+  int32 id = 1;
+}
+
+message CreateIssueRequest {
+  string author_name = 1;
+  string category = 2;
+  string title = 3;
+  string description = 4;
+}
+
+message UpdateIssueRequest {
+  int32 id = 1;
+  string category = 2;
+  string title = 3;
+  string description = 4;
+  IssueStatus status = 5;
+  string resolution = 6;
+  string resolver_name = 7;
+}
+
+message DeleteIssueRequest {
+  int32 id = 1;
+}
+
+message DeleteIssueResponse {
+  bool success = 1;
+}

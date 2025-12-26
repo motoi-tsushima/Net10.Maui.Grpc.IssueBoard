@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Net10.Maui.Grpc.IssueBoard.ViewModels"
+             x:Class="Net10.Maui.Grpc.IssueBoard.Views.IssueEditPage"
+             x:DataType="vm:IssueEditViewModel"
+             Title="課題内容編集">
+    
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+        
+        <Label Grid.Row="0" 
+               Text="課題内容編集" 
+               FontSize="24" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,10,0,20"/>
+
+        <ScrollView Grid.Row="1">
+            <StackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                 IsVisible="{Binding IsLoading}"
+                                 HeightRequest="50"/>
+                
+                <StackLayout IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" Spacing="10">
+                    
+                    <Frame BorderColor="LightGray" CornerRadius="5" Padding="10">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="120,*">
+                            <Label Grid.Row="0" Grid.Column="0" Text="記入者氏名:" FontAttributes="Bold"/>
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding AuthorName}"/>
+                            
+                            <Label Grid.Row="1" Grid.Column="0" Text="登録日時:" FontAttributes="Bold" Margin="0,10,0,0"/>
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding CreatedAt}" Margin="0,10,0,0"/>
+                        </Grid>
+                    </Frame>
+
+                    <Frame BorderColor="LightGray" CornerRadius="5" Padding="10">
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="120,*">
+                            <Label Grid.Row="0" Grid.Column="0" Text="カテゴリ名:" FontAttributes="Bold"/>
+                            <Entry Grid.Row="0" Grid.Column="1" Text="{Binding Category}" MaxLength="30"/>
+                            
+                            <Label Grid.Row="1" Grid.Column="0" Text="課題タイトル:" FontAttributes="Bold" Margin="0,10,0,0"/>
+                            <Entry Grid.Row="1" Grid.Column="1" Text="{Binding Title}" MaxLength="100" Margin="0,10,0,0"/>
+                            
+                            <Label Grid.Row="2" Grid.Column="0" Text="課題の文面:" FontAttributes="Bold" Margin="0,10,0,0" VerticalOptions="Start"/>
+                            <Editor Grid.Row="2" Grid.Column="1" Text="{Binding Description}" MaxLength="2000" HeightRequest="100" Margin="0,10,0,0"/>
+                            
+                            <Label Grid.Row="3" Grid.Column="0" Text="現在の状況:" FontAttributes="Bold" Margin="0,10,0,0"/>
+                            <Picker Grid.Row="3" Grid.Column="1" 
+                                  ItemsSource="{Binding Statuses}"
+                                  SelectedItem="{Binding SelectedStatus}"
+                                  ItemDisplayBinding="{Binding Text}"
+                                  Margin="0,10,0,0"/>
+                        </Grid>
+                    </Frame>
+
+                    <Frame BorderColor="LightGray" CornerRadius="5" Padding="10">
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="120,*">
+                            <Label Grid.Row="0" Grid.Column="0" Text="解決の文面:" FontAttributes="Bold" VerticalOptions="Start"/>
+                            <Editor Grid.Row="0" Grid.Column="1" Text="{Binding Resolution}" MaxLength="2000" HeightRequest="100"/>
+                            
+                            <Label Grid.Row="1" Grid.Column="0" Text="解決担当者名:" FontAttributes="Bold" Margin="0,10,0,0"/>
+                            <Entry Grid.Row="1" Grid.Column="1" Text="{Binding ResolverName}" MaxLength="50" Margin="0,10,0,0"/>
+                        </Grid>
+                    </Frame>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="0,10,0,0">
+            <Button Grid.Column="0" Text="更新" Command="{Binding UpdateCommand}" Margin="0,0,5,0"/>
+            <Button Grid.Column="1" Text="戻る" Command="{Binding BackCommand}" Margin="5,0,0,0"/>
+        </Grid>
+    </Grid>
+</ContentPage>

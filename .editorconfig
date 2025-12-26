@@ -1,0 +1,29 @@
+# .NET MAUI プロジェクト用 EditorConfig
+root = true
+
+# すべてのファイル
+[*]
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# XAMLファイル - UTF-8 BOM付き必須
+[*.xaml]
+charset = utf-8-bom
+indent_size = 4
+
+# C#ファイル
+[*.cs]
+charset = utf-8-bom
+indent_size = 4
+
+# JSONファイル
+[*.json]
+charset = utf-8
+indent_size = 2
+
+# Markdownファイル
+[*.md]
+charset = utf-8
+trim_trailing_whitespace = false

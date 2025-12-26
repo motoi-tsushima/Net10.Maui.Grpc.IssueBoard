@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Net10.Maui.Grpc.IssueBoard.ViewModels"
+             x:Class="Net10.Maui.Grpc.IssueBoard.Views.IssueCreatePage"
+             x:DataType="vm:IssueCreateViewModel"
+             Title="課題新規登録">
+    
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+        
+        <Label Grid.Row="0" 
+               Text="課題新規登録" 
+               FontSize="24" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               Margin="0,10,0,20"/>
+
+        <ScrollView Grid.Row="1">
+            <StackLayout Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsLoading}" 
+                                 IsVisible="{Binding IsLoading}"
+                                 HeightRequest="50"/>
+                
+                <StackLayout IsVisible="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" Spacing="10">
+                    
+                    <Frame BorderColor="LightGray" CornerRadius="5" Padding="10">
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="120,*">
+                            <Label Grid.Row="0" Grid.Column="0" Text="記入者氏名:" FontAttributes="Bold" TextColor="Red"/>
+                            <Entry Grid.Row="0" Grid.Column="1" Text="{Binding AuthorName}" MaxLength="50" Placeholder="必須"/>
+                            
+                            <Label Grid.Row="1" Grid.Column="0" Text="カテゴリ名:" FontAttributes="Bold" Margin="0,10,0,0"/>
+                            <Entry Grid.Row="1" Grid.Column="1" Text="{Binding Category}" MaxLength="30" Placeholder="省略可" Margin="0,10,0,0"/>
+                            
+                            <Label Grid.Row="2" Grid.Column="0" Text="課題タイトル:" FontAttributes="Bold" Margin="0,10,0,0" TextColor="Red"/>
+                            <Entry Grid.Row="2" Grid.Column="1" Text="{Binding Title}" MaxLength="100" Placeholder="必須" Margin="0,10,0,0"/>
+                            
+                            <Label Grid.Row="3" Grid.Column="0" Text="課題の文面:" FontAttributes="Bold" Margin="0,10,0,0" VerticalOptions="Start" TextColor="Red"/>
+                            <Editor Grid.Row="3" Grid.Column="1" Text="{Binding Description}" MaxLength="2000" HeightRequest="150" Placeholder="必須" Margin="0,10,0,0"/>
+                        </Grid>
+                    </Frame>
+
+                    <Label Text="※赤字の項目は必須です" FontSize="12" TextColor="Red" HorizontalOptions="End"/>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" Margin="0,10,0,0">
+            <Button Grid.Column="0" Text="登録" Command="{Binding CreateCommand}" Margin="0,0,5,0"/>
+            <Button Grid.Column="1" Text="戻る" Command="{Binding BackCommand}" Margin="5,0,0,0"/>
+        </Grid>
+    </Grid>
+</ContentPage>

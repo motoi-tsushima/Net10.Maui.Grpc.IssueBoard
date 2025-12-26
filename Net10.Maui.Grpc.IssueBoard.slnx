@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Api.Grpc.IssueBoard/Api.Grpc.IssueBoard.csproj" />
+  <Project Path="GrpcClient.IssueBoard/GrpcClient.IssueBoard.csproj" />
+  <Project Path="Net10.Maui.Grpc.IssueBoard/Net10.Maui.Grpc.IssueBoard.csproj">
+    <BuildDependency Project="GrpcClient.IssueBoard/GrpcClient.IssueBoard.csproj" />
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
