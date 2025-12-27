@@ -1,4 +1,4 @@
-using System.ComponentModel;
+ï»¿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using GrpcClient.IssueBoard;
@@ -90,43 +90,43 @@ public class IssueCreateViewModel : INotifyPropertyChanged
     {
         if (string.IsNullOrWhiteSpace(AuthorName))
         {
-            await Application.Current!.MainPage!.DisplayAlert("“ü—ÍƒGƒ‰[", "‹L“üÒ–¼‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("å…¥åŠ›ã‚¨ãƒ©ãƒ¼", "èµ·ç¥¨è€…æ°åã‚’å…¥åŠ›ã—ã¦ãã ã•ã„", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(Title))
         {
-            await Application.Current!.MainPage!.DisplayAlert("“ü—ÍƒGƒ‰[", "‰Û‘èƒ^ƒCƒgƒ‹‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("å…¥åŠ›ã‚¨ãƒ©ãƒ¼", "èª²é¡Œã‚¿ã‚¤ãƒˆãƒ«ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(Description))
         {
-            await Application.Current!.MainPage!.DisplayAlert("“ü—ÍƒGƒ‰[", "‰Û‘è‚Ì•¶–Ê‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("å…¥åŠ›ã‚¨ãƒ©ãƒ¼", "èª²é¡Œã®è©³ç´°ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„", "OK");
             return;
         }
 
         if (AuthorName.Length > 50)
         {
-            await Application.Current!.MainPage!.DisplayAlert("“ü—ÍƒGƒ‰[", "‹L“üÒ–¼‚Í50•¶šˆÈ“à‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("å…¥åŠ›ã‚¨ãƒ©ãƒ¼", "èµ·ç¥¨è€…æ°åã¯50æ–‡å­—ä»¥å†…ã§å…¥åŠ›ã—ã¦ãã ã•ã„", "OK");
             return;
         }
 
         if (Title.Length > 100)
         {
-            await Application.Current!.MainPage!.DisplayAlert("“ü—ÍƒGƒ‰[", "‰Û‘èƒ^ƒCƒgƒ‹‚Í100•¶šˆÈ“à‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("å…¥åŠ›ã‚¨ãƒ©ãƒ¼", "èª²é¡Œã‚¿ã‚¤ãƒˆãƒ«ã¯100æ–‡å­—ä»¥å†…ã§å…¥åŠ›ã—ã¦ãã ã•ã„", "OK");
             return;
         }
 
         if (Description.Length > 2000)
         {
-            await Application.Current!.MainPage!.DisplayAlert("“ü—ÍƒGƒ‰[", "‰Û‘è‚Ì•¶–Ê‚Í2000•¶šˆÈ“à‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("å…¥åŠ›ã‚¨ãƒ©ãƒ¼", "èª²é¡Œã®è©³ç´°ã¯2000æ–‡å­—ä»¥å†…ã§å…¥åŠ›ã—ã¦ãã ã•ã„", "OK");
             return;
         }
 
         if (!string.IsNullOrEmpty(Category) && Category.Length > 30)
         {
-            await Application.Current!.MainPage!.DisplayAlert("“ü—ÍƒGƒ‰[", "ƒJƒeƒSƒŠ–¼‚Í30•¶šˆÈ“à‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("å…¥åŠ›ã‚¨ãƒ©ãƒ¼", "ã‚«ãƒ†ã‚´ãƒªã¯30æ–‡å­—ä»¥å†…ã§å…¥åŠ›ã—ã¦ãã ã•ã„", "OK");
             return;
         }
 
@@ -141,16 +141,27 @@ public class IssueCreateViewModel : INotifyPropertyChanged
             
             Preferences.Set("AuthorName", AuthorName);
             
-            await Application.Current!.MainPage!.DisplayAlert("¬Œ÷", "‰Û‘è‚ğ“o˜^‚µ‚Ü‚µ‚½", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("æˆåŠŸ", "èª²é¡Œã‚’ç™»éŒ²ã—ã¾ã—ãŸ", "OK");
             await Shell.Current.GoToAsync("..");
         }
         catch (OperationCanceledException)
         {
-            await Application.Current!.MainPage!.DisplayAlert("ƒ^ƒCƒ€ƒAƒEƒg", "ƒT[ƒo[‚Ö‚ÌÚ‘±‚ªƒ^ƒCƒ€ƒAƒEƒg‚µ‚Ü‚µ‚½", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("ã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆ", "ã‚µãƒ¼ãƒãƒ¼ã¸ã®æ¥ç¶šãŒã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆã—ã¾ã—ãŸã€‚ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯æ¥ç¶šã¨ã‚µãƒ¼ãƒãƒ¼ã®èµ·å‹•çŠ¶æ…‹ã‚’ç¢ºèªã—ã¦ãã ã•ã„ã€‚", "OK");
+        }
+        catch (global::Grpc.Core.RpcException ex)
+        {
+            string message = ex.StatusCode switch
+            {
+                global::Grpc.Core.StatusCode.Unavailable => "ã‚µãƒ¼ãƒãƒ¼ã«æ¥ç¶šã§ãã¾ã›ã‚“ã€‚ãƒãƒƒãƒˆãƒ¯ãƒ¼ã‚¯æ¥ç¶šã¨ã‚µãƒ¼ãƒãƒ¼ã®èµ·å‹•çŠ¶æ…‹ã‚’ç¢ºèªã—ã¦ãã ã•ã„ã€‚",
+                global::Grpc.Core.StatusCode.DeadlineExceeded => "ã‚µãƒ¼ãƒãƒ¼ã‹ã‚‰ã®å¿œç­”ãŒã‚¿ã‚¤ãƒ ã‚¢ã‚¦ãƒˆã—ã¾ã—ãŸã€‚",
+                global::Grpc.Core.StatusCode.InvalidArgument => $"å…¥åŠ›ãƒ‡ãƒ¼ã‚¿ãŒç„¡åŠ¹ã§ã™: {ex.Status.Detail}",
+                _ => $"é€šä¿¡ã‚¨ãƒ©ãƒ¼ãŒç™ºç”Ÿã—ã¾ã—ãŸ: {ex.Status.Detail}"
+            };
+            await Application.Current!.MainPage!.DisplayAlert("é€šä¿¡ã‚¨ãƒ©ãƒ¼", message, "OK");
         }
         catch (Exception ex)
         {
-            await Application.Current!.MainPage!.DisplayAlert("ƒGƒ‰[", $"‰Û‘è‚Ì“o˜^‚É¸”s‚µ‚Ü‚µ‚½: {ex.Message}", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("ã‚¨ãƒ©ãƒ¼", $"èª²é¡Œã®ç™»éŒ²ã«å¤±æ•—ã—ã¾ã—ãŸ: {ex.Message}", "OK");
         }
         finally
         {

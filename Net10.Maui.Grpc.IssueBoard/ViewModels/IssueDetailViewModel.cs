@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using GrpcClient.IssueBoard;
@@ -56,10 +56,12 @@ public class IssueDetailViewModel : INotifyPropertyChanged, IQueryAttributable
 
     private async Task LoadIssueAsync(int id)
     {
+        var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+
         try
         {
             IsLoading = true;
-            _issue = await _client.GetIssueByIdAsync(id);
+            _issue = await _client.GetIssueByIdAsync(id, cts.Token);
             OnPropertyChanged(nameof(AuthorName));
             OnPropertyChanged(nameof(CreatedAt));
             OnPropertyChanged(nameof(Category));
@@ -70,9 +72,27 @@ public class IssueDetailViewModel : INotifyPropertyChanged, IQueryAttributable
             OnPropertyChanged(nameof(ResolverName));
             OnPropertyChanged(nameof(ResolvedAt));
         }
+        catch (OperationCanceledException)
+        {
+            await Application.Current!.MainPage!.DisplayAlert("タイムアウト", "サーバーへの接続がタイムアウトしました。サーバーが起動しているか確認してください。", "OK");
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (global::Grpc.Core.RpcException ex)
+        {
+            string message = ex.StatusCode switch
+            {
+                global::Grpc.Core.StatusCode.Unavailable => "サーバーに接続できません。ネットワーク接続とサーバーの起動状態を確認してください。",
+                global::Grpc.Core.StatusCode.DeadlineExceeded => "サーバーからの応答がタイムアウトしました。",
+                global::Grpc.Core.StatusCode.NotFound => "指定された課題が見つかりませんでした。",
+                _ => $"通信エラーが発生しました: {ex.Status.Detail}"
+            };
+            await Application.Current!.MainPage!.DisplayAlert("通信エラー", message, "OK");
+            await Shell.Current.GoToAsync("..");
+        }
         catch (Exception ex)
         {
-            await Application.Current!.MainPage!.DisplayAlert("�G���[", $"�ۑ�̓ǂݍ��݂Ɏ��s���܂���: {ex.Message}", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("エラー", $"課題の読み込みに失敗しました: {ex.Message}", "OK");
+            await Shell.Current.GoToAsync("..");
         }
         finally
         {

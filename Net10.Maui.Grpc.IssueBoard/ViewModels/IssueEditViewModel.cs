@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
@@ -137,10 +137,12 @@ public class IssueEditViewModel : INotifyPropertyChanged, IQueryAttributable
 
     private async Task LoadIssueAsync(int id)
     {
+        var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        
         try
         {
             IsLoading = true;
-            _originalIssue = await _client.GetIssueByIdAsync(id);
+            _originalIssue = await _client.GetIssueByIdAsync(id, cts.Token);
             
             AuthorName = _originalIssue.AuthorName;
             CreatedAt = _originalIssue.CreatedAt.ToDateTime().ToString("yyyy/MM/dd HH:mm:ss");
@@ -151,9 +153,27 @@ public class IssueEditViewModel : INotifyPropertyChanged, IQueryAttributable
             Resolution = _originalIssue.Resolution;
             ResolverName = _originalIssue.ResolverName;
         }
+        catch (OperationCanceledException)
+        {
+            await Application.Current!.MainPage!.DisplayAlert("タイムアウト", "サーバーへの接続がタイムアウトしました。サーバーが起動しているか確認してください。", "OK");
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (global::Grpc.Core.RpcException ex)
+        {
+            string message = ex.StatusCode switch
+            {
+                global::Grpc.Core.StatusCode.Unavailable => "サーバーに接続できません。ネットワーク接続とサーバーの起動状態を確認してください。",
+                global::Grpc.Core.StatusCode.DeadlineExceeded => "サーバーからの応答がタイムアウトしました。",
+                global::Grpc.Core.StatusCode.NotFound => "指定された課題が見つかりませんでした。",
+                _ => $"通信エラーが発生しました: {ex.Status.Detail}"
+            };
+            await Application.Current!.MainPage!.DisplayAlert("通信エラー", message, "OK");
+            await Shell.Current.GoToAsync("..");
+        }
         catch (Exception ex)
         {
-            await Application.Current!.MainPage!.DisplayAlert("�G���[", $"�ۑ�̓ǂݍ��݂Ɏ��s���܂���: {ex.Message}", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("エラー", $"課題の読み込みに失敗しました: {ex.Message}", "OK");
+            await Shell.Current.GoToAsync("..");
         }
         finally
         {
@@ -168,45 +188,47 @@ public class IssueEditViewModel : INotifyPropertyChanged, IQueryAttributable
 
         if (string.IsNullOrWhiteSpace(Title))
         {
-            await Application.Current!.MainPage!.DisplayAlert("���̓G���[", "�ۑ�^�C�g������͂��Ă�������", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("入力エラー", "課題タイトルを入力してください", "OK");
             return;
         }
 
         if (string.IsNullOrWhiteSpace(Description))
         {
-            await Application.Current!.MainPage!.DisplayAlert("���̓G���[", "�ۑ�̕��ʂ���͂��Ă�������", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("入力エラー", "課題の詳細を入力してください", "OK");
             return;
         }
 
         if (Title.Length > 100)
         {
-            await Application.Current!.MainPage!.DisplayAlert("���̓G���[", "�ۑ�^�C�g����100�����ȓ��œ��͂��Ă�������", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("入力エラー", "課題タイトルは100文字以内で入力してください", "OK");
             return;
         }
 
         if (Description.Length > 2000)
         {
-            await Application.Current!.MainPage!.DisplayAlert("���̓G���[", "�ۑ�̕��ʂ�2000�����ȓ��œ��͂��Ă�������", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("入力エラー", "課題の詳細は2000文字以内で入力してください", "OK");
             return;
         }
 
         if (!string.IsNullOrEmpty(Category) && Category.Length > 30)
         {
-            await Application.Current!.MainPage!.DisplayAlert("���̓G���[", "�J�e�S������30�����ȓ��œ��͂��Ă�������", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("入力エラー", "カテゴリは30文字以内で入力してください", "OK");
             return;
         }
 
         if (!string.IsNullOrEmpty(Resolution) && Resolution.Length > 2000)
         {
-            await Application.Current!.MainPage!.DisplayAlert("���̓G���[", "�����̕��ʂ�2000�����ȓ��œ��͂��Ă�������", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("入力エラー", "解決の詳細は2000文字以内で入力してください", "OK");
             return;
         }
 
         if (!string.IsNullOrEmpty(ResolverName) && ResolverName.Length > 50)
         {
-            await Application.Current!.MainPage!.DisplayAlert("���̓G���[", "�����S���Җ���50�����ȓ��œ��͂��Ă�������", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("入力エラー", "解決責任者名は50文字以内で入力してください", "OK");
             return;
         }
+
+        var cts = new CancellationTokenSource(TimeSpan.FromSeconds(30));
 
         try
         {
@@ -218,14 +240,31 @@ public class IssueEditViewModel : INotifyPropertyChanged, IQueryAttributable
                 Description,
                 SelectedStatus?.Status ?? IssueStatus.NotStarted,
                 Resolution,
-                ResolverName);
+                ResolverName,
+                cts.Token);
 
-            await Application.Current!.MainPage!.DisplayAlert("����", "�ۑ���X�V���܂���", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("成功", "課題を更新しました", "OK");
             await Shell.Current.GoToAsync("..");
+        }
+        catch (OperationCanceledException)
+        {
+            await Application.Current!.MainPage!.DisplayAlert("タイムアウト", "サーバーへの接続がタイムアウトしました。ネットワーク接続とサーバーの起動状態を確認してください。", "OK");
+        }
+        catch (global::Grpc.Core.RpcException ex)
+        {
+            string message = ex.StatusCode switch
+            {
+                global::Grpc.Core.StatusCode.Unavailable => "サーバーに接続できません。ネットワーク接続とサーバーの起動状態を確認してください。",
+                global::Grpc.Core.StatusCode.DeadlineExceeded => "サーバーからの応答がタイムアウトしました。",
+                global::Grpc.Core.StatusCode.NotFound => "指定された課題が見つかりませんでした。",
+                global::Grpc.Core.StatusCode.InvalidArgument => $"入力データが無効です: {ex.Status.Detail}",
+                _ => $"通信エラーが発生しました: {ex.Status.Detail}"
+            };
+            await Application.Current!.MainPage!.DisplayAlert("通信エラー", message, "OK");
         }
         catch (Exception ex)
         {
-            await Application.Current!.MainPage!.DisplayAlert("�G���[", $"�ۑ�̍X�V�Ɏ��s���܂���: {ex.Message}", "OK");
+            await Application.Current!.MainPage!.DisplayAlert("エラー", $"課題の更新に失敗しました: {ex.Message}", "OK");
         }
         finally
         {
