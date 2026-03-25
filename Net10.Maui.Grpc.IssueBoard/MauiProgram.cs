@@ -20,7 +20,7 @@ namespace Net10.Maui.Grpc.IssueBoard
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+    		builder.Logging.AddDebug(); 
 #endif
 
             // Register gRPC client with platform-specific server address
