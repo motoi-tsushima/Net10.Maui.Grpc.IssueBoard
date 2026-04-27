@@ -1,165 +1,37 @@
-# ‰Û‘èŒfŽ¦”ÂƒVƒXƒeƒ€ (.NET MAUI + gRPC)
+# README
 
-‚±‚ÌƒvƒƒWƒFƒNƒg‚ÍA.NET MAUIƒNƒ‰ƒCƒAƒ“ƒg‚ÆASP.NET Core gRPC APIƒT[ƒo[‚Å\¬‚³‚ê‚é‰Û‘èŠÇ—ŒfŽ¦”ÂƒVƒXƒeƒ€‚Å‚·B
+ã“ã®ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ã€.NETã‚¢ãƒ¼ã‚­ãƒ†ã‚¯ãƒãƒ£ã®ç¨®é¡žã‚’è§£èª¬ã™ã‚‹ãŸã‚ã«ã€ä½œæˆã—ãŸã‚µãƒ³ãƒ—ãƒ«ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã§ã™ã€‚  
+ãã®ã€.NETã‚¢ãƒ¼ã‚­ãƒ†ã‚¯ãƒãƒ£ã®ç¨®é¡žã‚’è§£èª¬ã—ã¦ã„ã‚‹è¨˜äº‹ãŒä»¥ä¸‹ã«ãªã‚Šã¾ã™ã€‚å…¨ã‚µãƒ³ãƒ—ãƒ«ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã®ä¸€è¦§ã‚‚æŽ²è¼‰ã—ã¦ã„ã¾ã™ã€‚
 
-## ƒvƒƒWƒFƒNƒg\¬
+[.NET 10 ã®ç”»é¢æœ‰ã‚Šã‚¢ãƒ¼ã‚­ãƒ†ã‚¯ãƒãƒ£ã®è§£èª¬ã¨ã‚µãƒ³ãƒ—ãƒ«ã‚³ãƒ¼ãƒ‰](https://snow-stack.net/dotnet10-GUI-architecture-list/)
 
-### 1. Api.Grpc.IssueBoard
-ASP.NET Core gRPC APIƒT[ƒo[
+è¨˜äº‹ã«è¨˜è¼‰ã™ã‚‹å…¨ã¦ã®ã‚µãƒ³ãƒ—ãƒ«ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ã€èª²é¡Œç®¡ç†æ©Ÿèƒ½ã‚’ç°¡æ˜“çš„ã«å®Ÿç¾ã—ã¦ã„ã¾ã™ã€‚  
+.NETã‚¢ãƒ¼ã‚­ãƒ†ã‚¯ãƒãƒ£ã®ã‚µãƒ³ãƒ—ãƒ«ã‚’ç°¡å˜ã«èª¬æ˜Žã™ã‚‹ãŸã‚ã«ã€å¿…è¦æœ€å°é™ã®æ©Ÿèƒ½ã—ã‹å®Ÿè£…ã—ã¦ã„ã¾ã›ã‚“ã€‚  
+ã‚ˆã£ã¦ã€å®Ÿç”¨çš„ãªãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¨ã¯è¨€ãˆã¾ã›ã‚“ã€‚  
+ã‚¢ãƒ¼ã‚­ãƒ†ã‚¯ãƒãƒ£ã®èª¬æ˜ŽãŒç›®çš„ãªã®ã§ã€é–²è¦§è€…ãŒã‚½ãƒ¼ã‚¹ã‚³ãƒ¼ãƒ‰ã‚’èª­ã¿ã‚„ã™ã„ã‚ˆã†ã«ã—ã¦ã„ã¾ã™ã€‚  
+ã‚ˆã£ã¦ã€é…å¸ƒã‚„ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ãƒ»ãƒªãƒªãƒ¼ã‚¹æ©Ÿèƒ½ãªã©ã¯ã€ä½œæˆã—ã¦ã„ã¾ã›ã‚“ã€‚  
+å˜ç´”ã«ã™ã‚‹ãŸã‚ã€ãƒ¦ãƒ¼ã‚¶ãƒ¼èªè¨¼ãªã©ä¸€èˆ¬çš„ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£è¦ä»¶ã‚’æº€ãŸã™æ©Ÿèƒ½ã¯æœ€åˆã‹ã‚‰å®Ÿè£…ã—ã¦ã„ã¾ã›ã‚“ã€‚
 
-- ƒf[ƒ^ƒx[ƒX: SQL Server
-- ’ÊMƒvƒƒgƒRƒ‹: gRPC (HTTP/2)
-- ƒ|[ƒg: 
-  - HTTP: `http://localhost:5008`
-  - HTTPS: `https://localhost:7030`
+ãã®ç‚¹ã‚’ã”äº†æ‰¿ãã ã•ã„ã€‚
 
-### 2. GrpcClient.IssueBoard
-gRPC’ÊMƒNƒ‰ƒCƒAƒ“ƒgƒ‰ƒCƒuƒ‰ƒŠ
+## Database & Table
 
-- Windows, Android, iOS‘Î‰ž
-- HTTP/HTTP2Ú‘±ƒTƒ|[ƒg
+ã‚µãƒ³ãƒ—ãƒ«ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ã€ãƒ­ãƒ¼ã‚«ãƒ«PCã« SQL Server ã®ãƒ‡ãƒ¼ã‚¿ãƒ™ãƒ¼ã‚¹ã¨ãƒ†ãƒ¼ãƒ–ãƒ«ãŒå­˜åœ¨ã™ã‚‹äº‹ã‚’å‰æã«ä½œæˆã—ã¦ã„ã¾ã™ã€‚  
+å‚ç…§ã™ã‚‹ãƒ‡ãƒ¼ã‚¿ãƒ™ãƒ¼ã‚¹ã¨ãƒ†ãƒ¼ãƒ–ãƒ«ã®DDLã¯ã€ä»¥ä¸‹ã®ãƒªãƒã‚¸ãƒˆãƒªã§å…¬é–‹ã—ã¦ã„ã¾ã™ã€‚
 
-### 3. Net10.Maui.Grpc.IssueBoard
-.NET MAUIƒNƒ‰ƒCƒAƒ“ƒgƒAƒvƒŠƒP[ƒVƒ‡ƒ“
+[DATABASE.Samples.Issues](https://github.com/motoi-tsushima/DATABASE.Samples.Issues)
 
-- ‘Î‰žƒvƒ‰ƒbƒgƒtƒH[ƒ€: Windows, Android, iOS, macOS
-- ƒA[ƒLƒeƒNƒ`ƒƒ: MVVM ƒpƒ^[ƒ“
+## license
 
-## ƒZƒbƒgƒAƒbƒvŽè‡
+ã‚µãƒ³ãƒ—ãƒ«ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã¯ã€MITãƒ©ã‚¤ã‚»ãƒ³ã‚¹ã§å…¬é–‹ã—ã¦ã„ã¾ã™ã€‚  
+è£½å“åˆ©ç”¨ã«ãŠã„ã¦ã¯ã€ä¸€åˆ‡ã®ä¿è¨¼ã¯æä¾›ã—ã¾ã›ã‚“ã€‚ã”æ³¨æ„ãã ã•ã„ã€‚
 
-### 1. ƒf[ƒ^ƒx[ƒX‚ÌƒZƒbƒgƒAƒbƒv
+```
+IssueBoard Copyright c 2026 motoi.tsushima
 
-SQL Server‚ÉˆÈ‰º‚Ìƒe[ƒuƒ‹‚ðì¬‚µ‚Ä‚­‚¾‚³‚¢F
+IssueBoard is licensed under MIT License.
+https://github.com/motoi-tsushima/*.IssueBoard
+https://snow-stack.net/dotnet10-GUI-architecture-list/
 
-```sql
-CREATE TABLE Issues (
-    Id INT PRIMARY KEY IDENTITY(1,1),
-    AuthorName NVARCHAR(50) NOT NULL,
-    CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
-    Category NVARCHAR(30) NULL,
-    Title NVARCHAR(100) NOT NULL,
-    Description NVARCHAR(2000) NOT NULL,
-    Status INT NOT NULL DEFAULT 0,
-    Resolution NVARCHAR(2000) NULL,
-    ResolverName NVARCHAR(50) NULL,
-    ResolvedAt DATETIME NULL
-);
 ```
 
-### 2. Ú‘±•¶Žš—ñ‚ÌÝ’è
-
-`Api.Grpc.IssueBoard\appsettings.json` ‚ð•ÒWF
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Data Source=YOUR_SERVER;Database=Samples;Integrated Security=True;..."
-  }
-}
-```
-
-### 3. APIƒT[ƒo[‚Ì‹N“®
-
-```bash
-cd Api.Grpc.IssueBoard
-dotnet run
-```
-
-‚Ü‚½‚Í Visual Studio ‚Å `Api.Grpc.IssueBoard` ƒvƒƒWƒFƒNƒg‚ð‹N“®ƒvƒƒWƒFƒNƒg‚ÉÝ’è‚µ‚ÄŽÀsB
-
-**‹N“®Šm”F:**
-- ƒRƒ“ƒ\[ƒ‹‚É "Now listening on: http://localhost:5008" ‚ª•\Ž¦‚³‚ê‚é‚±‚Æ‚ðŠm”F
-
-### 4. MAUIƒAƒvƒŠ‚Ì‹N“®
-
-Visual Studio ‚ÅF
-1. `Net10.Maui.Grpc.IssueBoard` ‚ðƒXƒ^[ƒgƒAƒbƒvƒvƒƒWƒFƒNƒg‚ÉÝ’è
-2. ƒ^[ƒQƒbƒgƒvƒ‰ƒbƒgƒtƒH[ƒ€ (Windows/Android/iOS) ‚ð‘I‘ð
-3. F5 ‚ÅŽÀs
-
-## ‹@”\ˆê——
-
-### ‰æ–Ê\¬
-
-| ‰æ–Ê–¼ | à–¾ |
-|--------|------|
-| ‰Û‘èˆê—— (LIST) | “o˜^‚³‚ê‚Ä‚¢‚é‰Û‘è‚ðˆê——•\Ž¦ |
-| ‰Û‘èV‹K“o˜^ (CREATE) | V‚µ‚¢‰Û‘è‚ð“o˜^ |
-| ‰Û‘è“à—e•\Ž¦ (DETAIL) | ‰Û‘è‚ÌÚ×î•ñ‚ð•\Ž¦ |
-| ‰Û‘è“à—e•ÒW (EDIT) | ‰Û‘è‚Ì“à—e‚ð•ÒW |
-| ‰Û‘èíœŠm”F (DELETE) | ‰Û‘èíœ‚ÌŠm”F‚ÆŽÀs |
-
-### ƒXƒe[ƒ^ƒX
-
-| ’l | •\Ž¦–¼ |
-|----|--------|
-| 0 | –¢’…Žè |
-| 1 | ’…Žè’† |
-| 2 | ‰ðŒˆŽ¸”s |
-| 3 | ‰Û‘èŠm”F•s”\ |
-| 4 | ‰ðŒˆÏ‚Ý |
-
-## ƒoƒŠƒf[ƒVƒ‡ƒ“
-
-| €–Ú | ƒ‹[ƒ‹ |
-|------|--------|
-| ‹L“üŽÒŽ–¼ | •K{A50•¶ŽšˆÈ“à |
-| ƒJƒeƒSƒŠ–¼ | 30•¶ŽšˆÈ“àiÈ—ª‰Âj |
-| ‰Û‘èƒ^ƒCƒgƒ‹ | •K{A100•¶ŽšˆÈ“à |
-| ‰Û‘è‚Ì•¶–Ê | •K{A2000•¶ŽšˆÈ“à |
-| ‰ðŒˆ‚Ì•¶–Ê | 2000•¶ŽšˆÈ“àiÈ—ª‰Âj |
-| ‰ðŒˆ’S“–ŽÒ–¼ | 50•¶ŽšˆÈ“àiÈ—ª‰Âj |
-
-## ƒgƒ‰ƒuƒ‹ƒVƒ…[ƒeƒBƒ“ƒO
-
-### ’ÊMƒGƒ‰[‚ª”­¶‚·‚éê‡
-
-1. **APIƒT[ƒo[‚ª‹N“®‚µ‚Ä‚¢‚é‚©Šm”F**
-   ```bash
-   # •Ê‚Ìƒ^[ƒ~ƒiƒ‹‚Å
-   netstat -ano | findstr :5008
-   ```
-
-2. **Ú‘±æƒAƒhƒŒƒX‚ÌŠm”F**
-   - Windows: `http://localhost:5008` (MauiProgram.cs)
-   - Android/iOS: ƒT[ƒo[‚ÌIPƒAƒhƒŒƒX‚É•ÏX‚ª•K—v
-
-3. **ƒtƒ@ƒCƒAƒEƒH[ƒ‹Ý’è**
-   - ƒ|[ƒg 5008 ‚ªŠJ‚¢‚Ä‚¢‚é‚©Šm”F
-
-### •¶Žš‰»‚¯‚ª”­¶‚·‚éê‡
-
-XAMLƒtƒ@ƒCƒ‹‚ÌƒGƒ“ƒR[ƒfƒBƒ“ƒO‚ðUTF-8 BOM•t‚«‚É•ÏŠ·F
-
-```powershell
-Get-ChildItem "Net10.Maui.Grpc.IssueBoard\*.xaml" -Recurse -File | ForEach-Object { 
-    $content = Get-Content $_.FullName -Raw -Encoding UTF8
-    [System.IO.File]::WriteAllText($_.FullName, $content, (New-Object System.Text.UTF8Encoding $true))
-}
-```
-
-### Android/iOS‚ÅÚ‘±‚·‚éê‡
-
-`MauiProgram.cs` ‚ÌÚ‘±æ‚ð•ÏXF
-
-```csharp
-// localhost‚ðƒT[ƒo[‚ÌIPƒAƒhƒŒƒX‚É•ÏX
-string serverAddress = "http://192.168.1.100:5008";  // —á
-```
-
-‚Ü‚½AAndroid‚Å‚ÍHTTPƒNƒŠƒAƒeƒLƒXƒg’ÊM‚ð‹–‰Â‚·‚é•K—v‚ª‚ ‚è‚Ü‚·F
-
-`Platforms/Android/AndroidManifest.xml`:
-```xml
-<application android:usesCleartextTraffic="true">
-```
-
-## ŠJ”­î•ñ
-
-- .NET ƒo[ƒWƒ‡ƒ“: 10
-- MAUI ƒo[ƒWƒ‡ƒ“: 10.0.1
-- gRPC ƒpƒbƒP[ƒW: Grpc.AspNetCore 2.64.0, Grpc.Net.Client 2.76.0
-
-## ƒ‰ƒCƒZƒ“ƒX
-
-ŠwK—pƒTƒ“ƒvƒ‹ƒAƒvƒŠƒP[ƒVƒ‡ƒ“
