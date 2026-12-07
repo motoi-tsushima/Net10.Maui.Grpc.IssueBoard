@@ -25,6 +25,7 @@
 		<ApplicationId>com.companyname.net10.maui.grpc.issueboard</ApplicationId>
 
 		<!-- Versions -->
+		<MauiVersion>10.0.130</MauiVersion>
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
@@ -58,7 +59,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.15" />
 	</ItemGroup>
 
 	<ItemGroup>
